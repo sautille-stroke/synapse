@@ -4,7 +4,7 @@ title: "Synapse Wire Contracts & Interop Specifications (SSOT)"
 description: "本文件为 Synapse 与上游渲染引擎（`fulgur`, `caelum-core`）、下游调度农场（`render-farm`）及基础库（`@aether`）交互的跨语言唯一事实源（Canonical Wire SSOT）。"
 tags: [synapse, wire_contract, fgpp]
 status: active
-last_revised: 2026-12-10
+last_revised: 2026-12-12
 stale_after: 2027-11-19T00:00:00Z
 ---
 # Synapse Wire Contracts & Interop Specifications (SSOT)
@@ -79,7 +79,7 @@ FGPP（Feature Guidance Package Protocol）是 3D CG 渲染引擎导出供神经
       └── report.json
 ```
 
-> 全仓 JSON Schema 契约统一收口于 `schemas/`（共 8 份：`fgpp.v1.0`、`bundle.v1.0`、`job_bundle.v1.0`、`inspection.v2.0`、`lora.v1.0`、`refine_session.v1.0`、`style_profile.v2.1.0`、`asset_recon_spec.v1`）。
+> 全仓 JSON Schema 契约统一收口于 `schemas/`（共 8 份：`fgpp.v1.0`、`bundle.v1.0`、`job_bundle.v1.0`、`inspection.v2.1.0`、`lora.v1.0`、`refine_session.v1.0`、`style_profile.v2.1.0`、`asset_recon_spec.v1`）。
 
 ### 2.2 统一确定性退出状态码
 

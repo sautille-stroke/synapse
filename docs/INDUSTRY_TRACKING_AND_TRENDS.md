@@ -1,10 +1,10 @@
 ---
 type: Guide
 title: "Synapse 行业前沿追踪、趋势演进与架构启示录 (Industry Technology Radar, Trends & Architectural Insights)"
-description: "跟踪 Wan 2.1-VACE、DiffusionRenderer、TRELLIS.2、SAM 2.1、Spatia 与 3DGS 等行业前沿趋势，为 Synapse Layer 2.5 提供架构演化坐标与技术选型决策参考。"
+description: "跟踪 Wan 2.1/2.2、Qwen 4（千问4）、DeepSeek-V4.1、MiniMax-M3/M4/H3、Direct3D-V3、Kimodo、TRELLIS.2-4B、SAM 2.1、AllTracker、Z-Image-Turbo 与 3DGS 等行业前沿趋势，为 Synapse Layer 2.5 提供架构演化坐标与技术选型决策参考。"
 tags: [synapse, radar, industry]
 status: active
-last_revised: "2026-12-08"
+last_revised: "2026-12-12"
 stale_after: 2028-06-01T00:00:00Z
 ---
 # Synapse 行业前沿追踪、趋势演进与架构启示录 (Industry Technology Radar, Trends & Architectural Insights)
@@ -49,7 +49,7 @@ timeline
 
 ## 2. 行业前沿最新进展全景追踪 (Industry State-of-the-Art Deep Dive)
 
-截至 **2026 年第 4 季度**，数字内容创作（DCC）、AAA 游戏引擎与神经视频生成正在发生根本性的范式转移：**生成模型不再满足于 2D 像素的统计拟合，而是全面进阶为具备空间几何、光影守恒与动力学直觉的“物理世界模拟器 (World Foundation Models)”**。以下从五大前沿赛道深入剖析行业最新技术进展：
+截至 **2026 年 12 月**，数字内容创作（DCC）、AAA 游戏引擎与多模态神经生成正在发生双重跃迁：**视觉/视频基座正从 2D 像素分布演化为支持物理条件与 1M 长上下文的“世界模拟器 + 原生多模态推理架构”，而开源/闭源生态的许可证边界（`Apache-2.0`/`MIT` vs `license:other` 社区限商协议）也成为工程选型的核心硬约束**。以下从五大前沿赛道深入剖析最新进展：
 
 ```mermaid
 mindmap
@@ -81,23 +81,18 @@ mindmap
 
 ### 2.1 赛道一：视频生成底模与世界模型（Video Foundation & World Models）
 
-#### 1. 阿里开源标杆：Wan 2.1 (Wan 2.1 14B / T2V / I2V) `🟢 Active Baseline`
-- **最新进展**：Wan 2.1 作为 2025–2026 年开源领域最具工业价值的视频基础模型，采用 3D 因果 VAE（Causal Video VAE，压缩比高达 $4\times 8\times 8$）与 DiT（Diffusion Transformer）架构。其开源的 14B 权重不仅展现了与闭源模型（如 Gen-3、Kling 1.5）相当的运动大幅度与画面真实感，更因其开放权重与完整的潜空间表征，成为全球可控生成研究（ControlNeXt、Video-ControlNet）的黄金底座。
-- **关键机制**：
-  - 引入因果卷积与时空解耦注意力机制，有效降低显存峰值并支持自回归流式推演；
-  - 具备出色的提示词依从度与局部光影渲染能力，但在面对无纹理白模、米制线性深度等非自然场景分布时，原厂潜空间仍存在几何解析钝化。
+#### 1. 阿里通义视频与多模态生态演进：Wan 2.1 → Wan 2.2 / `lingbot-world` + 千问 4 (`Qwen 4`) `🟡 Rapidly Evolving`
+- **视频基座升级（`Wan 2.1` → `Wan 2.2` · `Apache-2.0`）**：在 `Wan 2.1`（3D 因果 VAE + DiT）生产底座之上，官方于 `2025-08` 至 `2026-08` 连续推出 MoE 化 **`Wan2.2-T2V-A14B` / `I2V-A14B`**、轻量端侧友好的 **`Wan2.2-TI2V-5B`**、音频驱动 **`Wan2.2-S2V-14B`** 与角色动驱 **`Wan2.2-Animate-2-14B`（含 Distilled 版）**、**`Wan-Dancer-14B`**，并协同 **`Robbyant/lingbot-world`**（`Apache-2.0`）拓展长程可交互世界模拟边界；此外注明旧规划中的 `Wan-AI/Wan4-Open` 经核验为无效 `HTTP 401` 占位 ID，已规划清退。
+- **千问 4（`Qwen 4`）原生多模态大底座（`2026-11/12`）**：
+  - **可自托管主力 `Qwen/Qwen4-35B-A3B` & `-FP8`**（`2026-12-08`，**`Apache-2.0`**）：~35B 总参 / ~3.8B 激活 MoE + ~20.5B PLE + **Gated DeltaNet / Sparse Attention**，支持 **1M 上下文** 与 **原生文本+图像+视频** 多模态理解，兼顾 `Qwen3-VL-{8B,30B-A3B,32B}-Instruct`（`Apache-2.0`）形成多尺度端云协同 VLM Critic；需同步升级 Serving 侧 `vllm`/`transformers` 容器版本以兼容 Gated DeltaNet。
+  - **闭源云端旗舰 `Qwen4-Max`**（`2026-11-16`，2.4T / 71B 激活 MoE，1M 上下文）：仅作 `cloud_http` API 高难度分镜导演规划（`training_allowed=False`）。
 
-#### 2. OpenAI Sora / Sora 2 (World Simulators) `🟡 Rapidly Evolving`
-- **最新进展**：从单纯的文生视频扩展至支持多智能体物理交互与 3D 摄像机平滑长程运镜。Sora 体系证实了通过海量时空 Patch Token 预训练，神经网络能够在潜空间内部自发涌现“重力、碰撞、遮挡、反射”等物理直觉（Physical Plausibility）。
-- **行业瓶颈**：尽管视觉效果震撼，但依然是**概率统计驱动**而非**数值确定性驱动**。在复杂机械转动、精密足底着地摩擦、刚体铰接等极端情况下，仍然不可避免地发生“穿模”、“质量不守恒”与“结构幻觉”。
+#### 2. DeepSeek V4 / V4.1 与 MiniMax M3 / M4 / H3 多模态格局（含许可隔离） `🟡 Rapidly Evolving`
+- **DeepSeek V4.1 / V4 开源家族（全系 `MIT` / `Apache-2.0`）**：HF 官方库（`deepseek-ai`）已上线 **`DeepSeek-V4.1-Flash-1017`**（`2026-11-10`, `MIT`）、**`DeepSeek-V4.1-Flash`**（`2026-10-16`, `MIT`）、**`DeepSeek-V4-Flash-Vision-Exp`**（`2026-09-01`, `MIT`）、**`DeepSeek-V4-Pro-0813`**（`2026-08-13`, `MIT`）、`dflash`/`dspark`/`eagle3` 投机加速头及 **`DeepSeek-OCR-2`**（`Apache-2.0`）；同期澄清**官方库并无 `DeepSeek-R2`**，且旧占位 `deepseek-ai/DeepSeek-V4` 返回 `HTTP 401`，规划以 `DeepSeek-V4.1-Flash-1017` 替代用于结构化规划、`WGP-Geo` 脚本反推与 `OCR-2` 蓝图解析。
+- **MiniMax 最新矩阵（`M4` 闭源 API + `M3`/`M3.1-Flash`/`H3`/`H3-Image` 社区协议隔离）**：`MiniMax-M4`（`2026-12`，2.74T/66B 激活，1M ctx，MSA2，Forge V2.0）仅存在云端 API / 第三方蒸馏实验，**无官方 HF 开放权重**；官方 HF `MiniMaxAI/` 已发布 **`MiniMax-H3`**（`2026-11-24`，视频）、**`MiniMax-M3` / `M3-MXFP8` / `M3.1-Flash`**（推理）与 **`MiniMax-H3-Image[-PE]`**（图像），但上述 `2026 Q4` 新仓均采用 `license:other`（`minimax-community` / `minimax-h3-community-license-agreement`），在法务商用签核前强制隔离至 `Track-R` 研究对照或 API 轨，严禁混入 `Apache-2.0`/`MIT` 默认商用生产池。
 
-#### 3. 快手可灵 (Kling 1.5 / 2.0) 与 Runway Gen-3 Alpha / Act-One `🟢 Active Baseline`
-- **最新进展**：
-  - **Kling 2.0**：大幅强化了复杂运镜控制（水平平移、环绕、推拉变焦）下的画面稳定性，在 10 秒以上长视频中保持人物脸部与服装 ID 的高度一致；
-  - **Runway Act-One**：实现了仅凭单路消费级手机摄像头的真人表演，无缝驱动复杂 3D 虚拟角色或写实数字人的微表情与大动态骨骼运动，彻底跳过了传统昂贵的面捕点云重定向流程。
-
-#### 4. Meta Movie Gen `🟡 Rapidly Evolving`
-- **最新进展**：Meta 发布的 Movie Gen 模型（30B 参数），集成了视频生成、精准视频编辑与环境音/拟音/配乐联合生成。其最大创新在于**精确指令局部重绘**：允许用户通过自然语言对视频中的特定物体进行物理级属性修改，同时保持背景像素和相机视差的绝对稳定。
+#### 3. 闭源视频前沿对照：Sora 2 / Kling 2.0 / Veo / Gen-3 Act-One / Movie Gen `🟡 Rapidly Evolving`
+- **最新进展**：Sora 2 持续强化长程多智能体物理直觉，Kling 2.0 强化复杂运镜与人物 ID 保持，Runway Act-One 主打单目视频表情骨骼驱动，Meta Movie Gen（30B）探索局部物理属性重绘；上述闭源/高门槛视频模型在 `synapse` 中均通过 `CLOUD_CLOSED_PROVIDERS`（`gpu_slots_allocated=0`, `training_allowed=False`）做对比天花板基准，绝不绑定核心生产自建流水线。
 
 ---
 
@@ -111,22 +106,20 @@ mindmap
 - **技术现状**：传统方案仅依靠相机运动方向提示词（如“pan left”, “zoom in”）或粗糙的光流偏置，完全无法用于精密影视合成。
 - **2026 前沿趋势**：采用 **Plücker Coordinates 射线编码** 或 **相机外参矩阵投影 Tokens（Camera Extrinsic Tokens）**。渲染引擎在每帧导出精确的 $4\times 4$ 视图投影矩阵（View-Projection Matrix），模型利用对极几何约束（Epipolar Constraints）对潜在特征施加几何引导，确保长达 120 帧的复杂大曲率运镜不发生透视塌缩。
 
-#### 3. 刚体骨骼与物理接触约束（Wonder Studio / Move.ai） `🟢 Active Baseline`
-- **技术现状**：Autodesk Wonder Studio 证明了影视工业对“无标记点动捕（Markerless Mocap）+ 自动化替身替换”的刚性需求。通过预先绑定具有物理维度的 Humanoid 骨骼，在生成与合成过程中施加**足底零相对位移（Zero Foot-sliding IK）**与**关节角极限物理约束（Joint Angle Limits）**，彻底消除 AI 视频中常见的“滑步”与“关节脱臼”。
+#### 3. 刚体骨骼、商用动作生成与稠密点追踪（`Kimodo` / `HY-Motion` / `AllTracker`） `🟢 Active Baseline`
+- **动作生成突破**：NVIDIA **Kimodo (SOMA-30/77)**（`NVIDIA Open Model License`，商用友好✅）与 **`tencent/HY-Motion-1.0`**（含地域/1M MAU 合规护栏，`Tencent-Hunyuan/*` 为旧 401 路径）共同落地高保真文生人体骨骼动作，而 **WHAM / Multi-HMR / BUDDI** 等仍须严格守住非商用 `Track-R` 红线。
+- **稠密点追踪迭代**：**AllTracker** 取代已退役 `cotracker3` 成为长序列运动约束主候选，并与 Wonder Studio / `Humanoid-53` 防滑 IK（$<0.3\text{ cm/s}$）及关节角极限约束协同抑制滑步与脱臼。
 
 ---
 
 ### 2.3 赛道三：生成式 3D 资产表征与反投重建（Generative 3D & Inversion Reconstruction）
 
-#### 1. 结构化潜空间 3D (Microsoft TRELLIS SLat) `🟢 Active Baseline`
-- **最新进展**：TRELLIS 提出了统一的 **Structured Latent (SLat)** 表征，攻克了长期以来 3D 生成中“显式几何（Mesh）与隐式神经场（NeRF/3DGS）难以兼得”的痛点。
-- **核心机制**：
-  - 第一阶段：通过 Sparse 3D VAE 将输入的单图/多图映射为 3D 稀疏潜空间张量；
-  - 第二阶段：利用 Flow Matching 直接生成包含 Radiance Fields、3D Gaussian Splatting 与变形网格（Deformable Mesh）的多模态解耦几何。生成的 3D 模型不仅具有高保真辐射外观，更原生携带水密（Watertight）的多边形网格拓扑。
+#### 1. 结构化潜空间与新一代商用 3D 重建（`TRELLIS.2-4B` / `Direct3D-V3` / `Hi3DGen` / `Step1X-3D`） `🟢 Active Baseline`
+- **最新进展**：`microsoft/TRELLIS.2-4B`（注：`TRELLIS.2-large` 为无效 `HTTP 401` 幻觉仓）以 SLat/O-Voxel 支持开放拓扑与 PBR Opacity；**`Direct3D-V3`**（`MIT`，含 `512/1024/1536` 三档 Shape Transformer）、**`Hi3DGen`**、**`TripoSF`** 与 **`Step1X-3D`**（`Apache-2.0`）共同形成可商用多尺度前馈/扩散 3D 重建矩阵，并已全部纳入 `gdrive:dervgen/data/models/3d_recon/` 实盘。
 
-#### 2. 工业级 3D 资产生成器（Tencent Hunyuan3D 2.0 / Rodin Gen-2 / Tripo 2.0） `🟢 Active Baseline`
-- **最新进展**：Hunyuan3D 2.0 与 Rodin Gen-2 将单资产生成时间压缩至 10–30 秒，且支持高保真 PBR 贴图烘焙（Albedo, Roughness, Metallic, Normal）。
-- **行业瓶颈**：原厂生成的网格通常为高密度密集三角网格（Triangle Soup），面数普遍在 10 万至 50 万面之间，且存在大量退化非流形边缘（Non-manifold Edges），无法直接投入游戏或影视动画骨骼蒙皮。
+#### 2. 工业级 3D 资产与可商用 PBR 生图（`Hunyuan3D` / `Z-Image-Turbo` / `Qwen-Image` / `FLUX.1-schnell`） `🟢 Active Baseline`
+- **最新进展**：Hunyuan3D 2.x 与 Rodin Gen-2 持续压缩单资产生成时间，同时 **`Tongyi-MAI/Z-Image-Turbo`**（`Apache-2.0`）、**`Qwen-Image-2512/Edit-2509`**（`Apache-2.0`）与 **`FLUX.1-schnell`**（`Apache-2.0`）补齐开源商用 2K/4K PBR 纹理与盲区 Inpaint 基线（在 `GenTex-Bench` 中对标闭源 `Nano Banana 3`）。
+- **行业瓶颈**：原厂生成的密集三角网格仍常达 10 万至 50 万面并含退化非流形边缘，且高分辨 2D 生图模型若未经去光照与可见区像素硬覆盖，易造成身份/基础色偏移。
 
 #### 3. 工业化重拓扑与去光照材质解耦（Remeshing & OpenPBR Decomposition） `🟡 Rapidly Evolving`
 - **前沿趋势**：
@@ -284,6 +277,7 @@ flowchart TD
 | **Spatia 持久化空间记忆** | 增量 3D 点云投影检索 + 条件注入防长程相机漂移 | `synapse.adapters.spatial_memory`, `synapse.adapters.scheduler`, `synapse.adapters.wan` | M57 (`#236`, `#237`) | OpenGL Y-up 坐标一致性与 97f+ 滑窗空间记忆检索注入 |
 | **Mask-Aware LoRA + NF4 QLoRA + 帧桶自动调优** | 掩码加权流匹配损失、16 级 NF4 4-bit 量化与显存自适应 `4k+1` 帧桶 | `synapse.training.losses`, `synapse.training.qlora`, `synapse.training.bucketing` | M58 (`#239`+) | 背景隔离防漂移、>=3x 权重压缩、<=48 GB 自动启用 QLoRA 与 rank 32–64 |
 | **glTF `KHR_gaussian_splatting` (.glb / SPZ)** | 二进制 glTF 2.0 3DGS 编码/解码 + `.ply` ↔ `.glb`/SPZ 双向转换 | `synapse.recon.gltf_splat`, `synapse.cli._recon` | M59 (`#240`) | 原生无损往返 PSNR >= 90 dB，SPZ v2 >= 3x 压缩比且 PSNR >= 50 dB |
+| **多模态与新一代开源/闭源模型刷新 (`Qwen4` / `DeepSeek-V4.1` / `MiniMax` / `Wan2.2` / `Kimodo` / `Direct3D-V3`)** | 千问4 (`Qwen4-35B-A3B` `Apache-2.0` + `Qwen4-Max`)、DeepSeek `V4.1-Flash`/`V4-Pro` (`MIT`)、`MiniMax-M3/H3/M4` 合规隔离、`Wan 2.2`、`Direct3D-V3`、`Kimodo`、`AllTracker`、`Z-Image-Turbo`；清退 `401` 仓与双边许可纠偏 | `synapse.models.profiles`, `synapse.orchestration.provider_router`, `workenv/google-colab/models.json`, `foundary` recipes | [`PLAN-0236` (`draft`)](plan-pipeline-model-refresh-and-gdrive-sync.md) | 零 `HTTP 401` 幻觉仓、`MiniMax-M3/H3` 与 `wham/multi_hmr/buddi` 严格隔离、Drive 模型池与 `INDEX.json v2.0.0` 全对齐 |
 
 ---
 
@@ -296,7 +290,8 @@ flowchart TD
 | `2026-11-11T23:15:00+08:00` | DervGen 核心架构组 / `[gemini3.8]` | **文档初始化**：全面梳理 2026 Q4 行业前沿格局（Wan 2.1, Sora 2, TRELLIS, UE 5.6 等），建立时效追踪体系与六大架构启发 | `🟢 Baseline Established` | 确立 3D 物理底座代偿路线；锁死 FGPP 15 通道；固化白模反投四边面门禁与 15 分钟熔断 |
 | `2026-11-28T07:15:00+08:00` | DervGen 核心架构组 / `[opus4.6]` | **Horizon 14 路线立项与 M53–M56 桥接落地**：引入 `Wan2.1-VACE` / `FLF2V`、`NVIDIA DiffusionRenderer`、`TRELLIS.2`、`SAM 2.1` | `🟢 Adopted (M53–M56)` | 建立零 GPU `Mock*` 双轨契约；打通 VCU 多任务注入、O-Voxel 开曲面重建与 VOS 实例追踪 |
 | `2026-11-28T21:45:00+08:00` | DervGen 核心架构组 / `[gemini4-hydrogen]` | **Horizon 14 全域闭环集成 (M54–M60)**：打通 `Spatia` 3D 空间记忆、跨管线接线、`Mask-Aware LoRA`、`NF4 QLoRA`、Wan `4k+1` 帧桶自适应与 `KHR_gaussian_splatting` (`.glb`/SPZ) | `🟢 Landed (Horizon 14)` | 显存 `<=48 GB` 自动切换 QLoRA；SPZ v2 实现 `>=3.0x` 压缩且 `PSNR>=50 dB`；Docs 升级 `active` |
-| *待定 (2027 Q1 预定)* | *待定* | *追踪 Wan 2.2 / Sora 2 API 开放情况与实时 4DGS 流式光栅规范* | *待审阅* | *评估端到端世界模型与实时辐射场交互流协议扩展* |
+| `2026-12-12T20:45:00+08:00` | DervGen 核心架构组 / `[gemini4-hydrogen]` | **全链路候选模型实盘对齐与 `PLAN-0236` 立项**：核验 **`Qwen4-35B-A3B[-FP8]` (`Apache-2.0`) & `Qwen4-Max`**、**`DeepSeek-V4.1-Flash-1017` / `V4-Flash-Vision-Exp` / `V4-Pro-0813` (`MIT`)**、**`MiniMax-M4` / `M3.1-Flash` / `M3` / `H3` (`license:other`)**、**`Wan 2.2` (`TI2V-5B` / `Animate-2-14B` / `A14B`) / `lingbot-world`**、**`Direct3D-V3` / `Kimodo` / `AllTracker` / `Z-Image-Turbo`** 与 Drive `951 files / 647.71 GiB` 盘点 | `🟡 Refresh Planned (PLAN-0236)` | 确立“自托管开源商用（Qwen4/DeepSeek-V4.1/Wan2.2/Kimodo）”与“API/Track-R 社区协议隔离（Qwen4-Max/MiniMax-M3/H3/M4）”双轨纪律；清退 `401` 幻觉仓，详见 [plan-pipeline-model-refresh-and-gdrive-sync.md](plan-pipeline-model-refresh-and-gdrive-sync.md) |
+| *待定 (2027 Q1 预定)* | *待定* | *评估 `Qwen4` / `DeepSeek-V4.1` 实卡 Serving (`vllm`) 吞吐与 `Wan 2.2` / `lingbot-world` 长视界 `Tier-G` 基准* | *待审阅* | *评估端到端世界模型与实时辐射场交互流协议扩展* |
 
 ---
 
