@@ -4,7 +4,7 @@ title: "Synapse 整体目标审查、系统架构与跨文档对齐总纲 (Archi
 description: "synapse (Layer 2.5) 系统分层架构、五条负向边界、模块目录树、统一 CLI 语法、40 项 JobBundle Stage、43 项 Serving 服务、8 份 JSON Schema、三级质量门禁与 ACEScg 色彩主链的唯一权威事实源（SSOT）。"
 tags: [synapse, architecture, ssot]
 status: active
-last_revised: 2026-12-11
+last_revised: 2026-12-12
 stale_after: 2027-11-19T00:00:00Z
 ---
 # Synapse 整体目标审查、系统架构与跨文档对齐总纲 (Architecture & System Design SSOT)
@@ -261,7 +261,7 @@ synapse/
 │       ├── _app.py                      # `synapse` 与 `synapse-bench` 双入口分发与参数树构建
 │       └── ...                          # 领域子命令处理器 (_fgpp, _bench, _worker, _lora, _rl, _inspect, _rsi, _recon, _recon_blueprint, _recon_wgp_geo, _refine, _video_to_asset, _couture, _generate; `morph` 见 `morph/cli.py`)
 ├── python/dervgen_serving/              # RFC 0093/0099/0116/0128 无状态单卡 GPU 推理侧车 (43 项注册服务含 clip_embed & nonverbal_audio_synth，单向依赖 synapse)
-├── tests/                               # 单元、跨语言黄金契约与端到端回归套件 (305+ 个测试文件 / 3,200+ 项测试)
+├── tests/                               # 单元、跨语言黄金契约与端到端回归套件 (334+ 个测试文件 / 3,200+ 项测试)
 └── scripts/
     ├── prepare_datasets.py               # FGPP 黄金数据集准备与 --verify 校验
     ├── run_cpu_verification.py            # E1–E7 全覆盖无卡 CPU + 原生 @aether//geo 验收脚本

@@ -4,12 +4,12 @@ title: "Synapse 核心计划、审计与设计文档索引"
 description: "Synapse 全量现行规范、RFC、设计文档与已归档历史里程碑导航索引。"
 tags: [synapse, index]
 status: active
-last_revised: 2026-12-11
+last_revised: 2026-12-12
 stale_after: 2028-11-13T00:00:00Z
 ---
 # Synapse 核心计划、审计与设计文档索引
 
-> 全仓活文档 SSOT 与设计规约导航；按字母序自动清单见 [index.md](index.md)，已封板历史计划（`M1–M101`）与审计总目见 [archive/README.md](archive/README.md)。
+> 全仓活文档 SSOT 与设计规约导航；按字母序自动清单见 [index.md](index.md)，已封板历史计划（`M1–M103`）与审计总目见 [archive/README.md](archive/README.md)。
 
 - **系统架构与设计权威总纲（必读 SSOT）**：[ARCHITECTURE.md](../ARCHITECTURE.md) · [WIRE_CONTRACTS.md](WIRE_CONTRACTS.md)
 - **已封板 `v8.1.0` 全维度审查与整顿归档（`PLAN-M97-M101` · 24 原子 PR）**：[Post-v8.0 全维度深度审查报告 (Rev 2)](archive/audits/audit-synapse-v8-post-landing-review-2026-12.md) · [PLAN-M97-M101 止血、跨仓合龙、去冗余与文档瘦身实施计划 (`M97–M101` · 24 PRs)](archive/plans/plan-m97-m101-synapse-v8-1-consolidation-and-hygiene.md)
@@ -24,7 +24,8 @@ stale_after: 2028-11-13T00:00:00Z
 - **基于 2D 线框蓝图的 512 层切片生长、语义布线重拓扑与多部件组装建模规范 (`SYN-RFC-0077` / `BlueprintAssembly-v1` · ✅ Implemented & Hardened)**：[交付与使用说明文档](SYN-RFC-0077-DELIVERY-AND-USER-GUIDE.md) · [SYN-RFC-0077 规范](SYN-RFC-0077-BLUEPRINT-SLICE-GROWTH-AND-ASSEMBLY.md) · [5-Phase 15-PR 跨仓实施计划 (`PR-BP01..14`)](PLAN-BLUEPRINT-SLICE-GROWTH-AND-ASSEMBLY.md) · [Nano Banana 3 4K Contact Sheet 切片与分件组装出图手册](guide-nano-banana3-blueprint-assembly-sop.md) · [BlueprintBench-v1 测试集与 10 例 Prompt 题库](../benchmarks/blueprint_bench/README.md)
 - **Nano Banana 3 网页版评估数据制造手册与评估增强协同计划（`PR-NB01..04` · `NEG-WEB01..05` · 归口 `SYN-RFC-0076`）**：[guide-nano-banana3-web-eval-data-and-plan.md](guide-nano-banana3-web-eval-data-and-plan.md) · [NB3 网络实践调研与现有设计审查报告 (涵盖 RFC 0076–0080)](review-nano-banana3-practices-and-adoption.md)
 - **全链路评估能力扩展、Nano Banana 3 协同造数、可控缺陷注入与 4D/RSI 闭环评测规范 (`SYN-RFC-0076` / `EvalExpand-v1` · 🟡 Pilot Sealed)**：[SYN-RFC-0076 规范 (v1.1)](SYN-RFC-0076-EVAL-EXPANSION-AND-SYNTHETIC-PROBING.md) · [详细工程设计 (`DESIGN-SYN-0076`)](DESIGN_EVAL_CAPABILITY_EXPANSION.md) · [PR #469 源码评审 (`REVIEW-PR469`)](archive/audits/REVIEW-PR469-EVAL-CAPABILITY-EXPANSION.md) · [原子实施计划 (`v2.0` · Waves `E1–E4` · 13 PRs)](archive/plans/PLAN-EVAL-CAPABILITY-EXPANSION.md)
-- **全景可落地实施总计划（`M1–M102` · `v8.1.0` 基线与去重收敛）**：[IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md)
+- **全景可落地实施总计划（`M1–M103` · `v8.1.3` 基线与去重收敛）**：[IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md)
+  - **全链路候选模型升级、许可边界纠偏与 Google Drive 资产同步计划 (`PLAN-0236` · 📋 Draft)**：[plan-pipeline-model-refresh-and-gdrive-sync.md](plan-pipeline-model-refresh-and-gdrive-sync.md)（整合 `Qwen 4`、`DeepSeek-V4.1`、`MiniMax-M4/M3/H3` 隔离、`Wan 2.2`、`Direct3D-V3`/`Kimodo`/`AllTracker` 与 `foundary`/`synapse` 401/许可纠偏及 `INDEX.json v2.0.0`）
   - 已封板历史子计划（已统一归档至 `docs/archive/plans/`）：[M1–M101 全量归档索引](archive/README.md#3-已封板阶段实施子计划docsarchiveplans--43-篇) · [PLAN-M88-M91 总计划 (v2.0)](archive/plans/plan-pipeline-eval-and-dataset-closure.md) · [PLAN-M92-M96 (`v8.0.0`)](archive/plans/PLAN-M92-M96-SYNAPSE-V8-HARDENING-AND-CLOSURE.md) · [PLAN-M97-M101 (`v8.1.0`)](archive/plans/plan-m97-m101-synapse-v8-1-consolidation-and-hygiene.md)
 - **历史总览审计与阶段复审报告（已归档）**：[DESIGN_REVIEW_AND_ALIGNMENT.md](archive/audits/DESIGN_REVIEW_AND_ALIGNMENT.md) · [AUDIT_AND_ARCHITECTURE.md](archive/audits/AUDIT_AND_ARCHITECTURE.md) · [全量审计归档合集](archive/README.md#2-历史审计与阶段复审报告docsarchiveaudits--17-篇)
 - **行业成熟流水线对比差距与代偿设计规范**：[DESIGN_INDUSTRY_GAP_AND_COMPENSATION.md](DESIGN_INDUSTRY_GAP_AND_COMPENSATION.md)

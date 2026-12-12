@@ -4,12 +4,12 @@ title: "Synapse Google Colab 实验与微调运行环境指南 (SSOT V2.0)"
 description: "Google Colab T4/L4/A100 云端节点运行 Synapse 全量单测、Wan 2.1 推理、ACEScg/SAM2 风格合成、97f/201f 因果滑窗调度、LoRA/WebDataset 微调、Synapse-Bench GPU 套件、原生 3D 数字孪生与 Flow-GRPO 在线闭环（E1–E7）的操作指南。"
 tags: [synapse, colab, testing, experiments]
 status: active
-last_revised: "2026-12-09"
+last_revised: "2026-12-12"
 stale_after: 2027-11-19T00:00:00Z
 ---
 # Synapse Google Colab 实验与微调运行环境指南 (SSOT V2.0)
 
-> 本目录（`workenv/google-colab/`）为 **Synapse Layer 2.5** 算法在 Google Colab GPU 算力节点（T4 / L4 / A100）与 High-RAM CPU 上进行全量自动化测试（305+ 个测试文件 / 3,200+ 项单测）、视频生成适配器推理、长时序滑窗调度、ACEScg 风格合成与 LoRA/RL 微调实验的完整环境规范与自动化部署套件。遵循 DervGen 全生态统一规范（详见 [synapse-colab-testing](../../.agents/skills/synapse-colab-testing/SKILL.md) 与 [google-colab-environment](../../.agents/skills/google-colab-environment/SKILL.md)）。
+> 本目录（`workenv/google-colab/`）为 **Synapse Layer 2.5** 算法在 Google Colab GPU 算力节点（T4 / L4 / A100）与 High-RAM CPU 上进行全量自动化测试（334+ 个测试文件 / 3,200+ 项单测）、视频生成适配器推理、长时序滑窗调度、ACEScg 风格合成与 LoRA/RL 微调实验的完整环境规范与自动化部署套件。遵循 DervGen 全生态统一规范（详见 [synapse-colab-testing](../../.agents/skills/synapse-colab-testing/SKILL.md) 与 [google-colab-environment](../../.agents/skills/google-colab-environment/SKILL.md)）。
 
 ---
 
@@ -51,7 +51,7 @@ flowchart LR
 
     subgraph S3["Google Colab GPU 节点 (T4 / L4 / A100)"]
         direction TB
-        Setup["setup_colab.sh<br/>(系统库 + Synapse[full])"] --> Detect["colab_runner.py --check-env<br/>(显存探测/模型选型)"]
+        Setup["Ubuntu24 /content/venv312 预构建包 + uv sync --frozen"] --> Detect["colab_runner.py --check-env<br/>(显存探测/模型选型)"]
         Detect --> Run["colab_runner.py --mode real-gpu --exp all"]
         Run --> E1["E1: Wan 2.1 A/B/C/D 四档 7 通道消融"]
         Run --> E2["E2: ACEScg 风格锁 + 真 SAM2 16px 手术刀合成"]
@@ -72,7 +72,7 @@ flowchart LR
 
 ## 2. 所需模型清单 (Models)
 
-详细模型配置见 [`models.json`](models.json)。根据 Colab 实例分配的 GPU 显存，脚本自动采用分档策略：
+详细模型配置见 [`models.json`](models.json)（`v1.1.0`，共登记 `8` 项核心推理与特征权重：`Wan2.1-T2V-1.3B`、`Wan2.1-T2V-14B`、`UMT5-XXL`、`Wan2.1 Causal VAE`、`SAM 2.1 Hiera-Large`、`Google GNM Head v3.0`、`DINOv2 Base ViT-B/14`、`MediaPipe FaceLandmarker v2`；新一轮 `Wan 2.2` / `Qwen4-35B-A3B-FP8` / `Qwen3-VL` / `DeepSeek-V4.1-Flash` / `Direct3D-V3` / `Kimodo` 扩展规划见 [`../../docs/plan-pipeline-model-refresh-and-gdrive-sync.md`](../../docs/plan-pipeline-model-refresh-and-gdrive-sync.md)）。根据 Colab 实例分配的 GPU 显存，脚本自动采用分档策略：
 
 | 角色 | 模型名称 | HuggingFace 仓库 | 权重大小 | 推荐 GPU 实例 | 精度与 Offload 策略 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -135,23 +135,22 @@ Colab 容器基于 Ubuntu 22.04 LTS，需安装底层图像与多媒体 C/C++ �
 
 直接在 Colab 中打开 [`synapse_colab_workflow.ipynb`](synapse_colab_workflow.ipynb)，依次执行单元格：
 1. **挂载 Google Drive 与安全凭据**：连接个人云端硬盘 `/content/drive/MyDrive/dervgen/` (SSOT V2.0)，从 Secrets 读取 `GITHUB_TOKEN` / `HF_TOKEN`。
-2. **初始化环境**：执行 `!bash workenv/google-colab/setup_colab.sh`。
+2. **初始化环境**：按 [synapse-colab-testing](../../.agents/skills/synapse-colab-testing/SKILL.md) 解压 `ubuntu24` 打包的 `/content/venv312` 扩展与锁定轮子包（或执行 `!uv sync --frozen --extra image --extra metrics --extra gpu --extra mesh`；历史 `setup_colab.sh` 已退役）。
 3. **启动看门狗与硬件自检**：启动 `start_timeout_watchdog(max_hours=1.5)` 并执行 `python scripts/colab_runner.py --check-env`。
-4. **运行全量单测套件**：执行 `!pytest tests/ -v --durations=10`（305+ 个测试文件全量回归）。
+4. **运行全量单测套件**：执行 `!pytest tests/ -v --durations=10`（334+ 个测试文件全量回归）。
 5. **挂载数据并执行闭环实验**：运行 `python scripts/colab_runner.py --exp all --mode auto`。
 6. **主动释放实例**：执行 `runtime.unassign()` 停止算力计费。
 
 ### 方式 B：终端 / 脚本命令行运行
 
 ```bash
-# 1. 运行一键配置脚本
-chmod +x workenv/google-colab/setup_colab.sh
-./workenv/google-colab/setup_colab.sh
+# 1. 激活 Ubuntu24 预构建 /content/venv312 或运行 uv 锁定安装（setup_colab.sh 已退役）
+uv sync --frozen --extra image --extra metrics --extra gpu --extra mesh
 
 # 2. 检查 GPU / VRAM Profile
 python scripts/colab_runner.py --check-env
 
-# 3. 运行全量单测回归 (305+ 个测试文件)
+# 3. 运行全量单测回归 (334+ 个测试文件)
 pytest tests/ -v --durations=10
 
 # 4. 指定 Google Drive 目录以严格 real-gpu 模式运行全部 7 组实验 (E1-E7 断点续跑)
@@ -229,7 +228,7 @@ python3 -c "from google.colab import runtime; runtime.unassign()"
 | 环节 | 主要输入 (Inputs) | 主要输出 (Outputs) | 关键断言 / 成功准则 |
 | :--- | :--- | :--- | :--- |
 | **E1** | `FGPPSequence` (15 通道 OpenEXR + 相机外参) | A（无条件）/ B（深度）/ C（深度+法线）/ D（全 7 通道）真实 `Wan2.1` 推理帧与 `e1_ablation_table.json` | 实算 `depth_rmse_m`、`normal_angular_error_deg`、`silhouette_iou`、`psnr_db` 对照表并写出帧图产物 |
-| **E2** | 真实 GPU 推理视频 + `Cryptomatte.ID` + 真实 `SAM2` (`--sam2-url` 或本地权重) | `StyleProfile v2.0.0` + `SAM2` 融合 16px 边界环 LAB 对齐与拉普拉斯金字塔合成图像 | 禁止回退 CPU/Mock；边界环像素全有限，记录 `sam2_cryptomatte_iou` 与色差变化 |
+| **E2** | 真实 GPU 推理视频 + `Cryptomatte.ID` + 真实 `SAM2` (`--sam2-url` 或本地权重) | `StyleProfile v2.1.0` + `SAM2` 融合 16px 边界环 LAB 对齐与拉普拉斯金字塔合成图像 | 禁止回退 CPU/Mock；边界环像素全有限，记录 `sam2_cryptomatte_iou` 与色差变化 |
 | **E3** | 97 帧时序序列 + 201 帧长视界扩展 + 第 64 帧切镜点 | 97f/201f 因果滑窗计划 + 切镜重锚定 vs 朴素跨切镜真实 GPU 推理定量对比 | 检出 frame 64 切镜并清空跨切镜 warmup，输出重叠潜变量能量漂移与切镜后 L1 对比 |
 | **E4** | 真实 `Wan2.1` DiT + `PR-M88-07` 真实编码 WebDataset 分片 (`WanCausalVAEEncoder` + `UMT5TextEncoder`) | `wan21_scene_lora.safetensors` + `LoRAManifest` SHA256 | 零调用 `build_mock_dit_backbone`，执行 $\ge 10$ 步真实 LoRA 训练，断言末段平均 Loss 严格低于初段且 `.safetensors` 完整可重载 |
 | **E5** | `Synapse-Bench` 50 场景目录（覆盖 T1–T5 代表性子集） | `synapse_bench_gpu_results.json`（真实 `Wan2.1` + `strict_neural_features=True`） | 实卡执行真 VGG/DINOv2/R3D-18 神经特征指标，缺特征权重退码 `30` |

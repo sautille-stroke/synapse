@@ -4,7 +4,7 @@ title: "Synapse (神经突触)"
 description: "Interoperability SDK, Stateless GPU Worker Runtime & Benchmark Suite between 3D CG Rendering and Generative Video Models."
 tags: [synapse]
 status: active
-last_revised: 2026-12-10
+last_revised: 2026-12-12
 stale_after: 2027-11-19T00:00:00Z
 ---
 # Synapse (神经突触)
@@ -95,7 +95,7 @@ flowchart LR
 - **[ARCHITECTURE.md](ARCHITECTURE.md)**：**全系统权威架构设计总纲（SSOT）**（Layer 2.5 分层拓扑、模块目录树、统一 CLI 语法树、40 个 Stage、43 项 Serving 服务、8 份 JSON Schema 与三级门禁阈值表）
 - **[docs/WIRE_CONTRACTS.md](docs/WIRE_CONTRACTS.md)**：**跨语言线格式与协议规约（SSOT）**（FGPP 15ch EXR 34B/px、JobBundle 退出码、ACEScg C1 二次双射软肩、SHM Seqlock）
 - **[docs/index.md](docs/index.md)** & **[docs/plans-and-audits-index.md](docs/plans-and-audits-index.md)**：全仓文档总索引与 Plan/Audit/RFC 清单
-- **[docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md)**：**全景实施总计划 (`Release v8.1.0`)**
+- **[docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md)**：**全景实施总计划 (`Release v8.1.3`)** · **[全链路候选模型升级与 Google Drive 同步计划 (`PLAN-0236` · Draft)](docs/plan-pipeline-model-refresh-and-gdrive-sync.md)** · **[行业前沿追踪 (`2026-12`)](docs/INDUSTRY_TRACKING_AND_TRENDS.md)**
 - **[SYN-RFC-0060](docs/SYN-RFC-0060-REAL-VIDEO-TO-3D-DIGITAL-TWIN.md)**..**[0063](docs/SYN-RFC-0063-TESTING-CORRECTNESS-AND-BENCHMARKS.md)** · **[SYN-RFC-0070](docs/SYN-RFC-0070-RL-AUGMENTED-LORA-TRAINING.md)**..**[0078](docs/SYN-RFC-0078-WGP-GEO-DETERMINISTIC-MODELING-AND-ROUNDTRIP-BENCH.md)**：视频逆向数字孪生、局部修正、可微闭环、横向基准、RL-LoRA、ReconBench-v1、FaceTexRecon-v1、CoutureHeroSynth-v1、HairGroomPack-v1、HY-Motion 1.0、EvalExpand-v1、BlueprintAssembly-v1（[使用手册](docs/SYN-RFC-0077-DELIVERY-AND-USER-GUIDE.md)）与 WgpGeoRoundTrip-v1 / `WGP-Calib-v1`（[使用手册](docs/SYN-RFC-0078-DELIVERY-AND-USER-GUIDE.md)）
 - **[3D 建模全景流水线设计](docs/DESIGN_3D_MODELING_PIPELINE_PANORAMA.md)** · **[Nano Banana 3 Web 评估数据制造手册与计划](docs/guide-nano-banana3-web-eval-data-and-plan.md)** · **[评估扩展详细设计 (`DESIGN-SYN-0076`)](docs/DESIGN_EVAL_CAPABILITY_EXPANSION.md)** · **[评估能力扩展实施计划 (`v2.0` · 13 PRs)](docs/archive/plans/PLAN-EVAL-CAPABILITY-EXPANSION.md)** · **[多品类 3D 重建架构](docs/DESIGN_DOMAIN_AWARE_3D_RECONSTRUCTION_PIPELINE.md)** · **[OmniMorph 多模态形态迁移 (`RFC 0124`)](docs/DESIGN_OMNIMORPH_ASSET_MORPHING.md)** · **[人脸贴图评测体系 (`FaceTexBench-v2`)](docs/DESIGN_FACIAL_TEXTURE_EVALUATION_PIPELINE.md)** · **[ReconBench 测试指南](docs/recon-bench-testing-guide.md)** · **[FaceTexBench 测试指南](docs/face-tex-bench-testing-guide.md)**
 - **[docs/archive/](docs/archive/README.md)**：**历史计划与审计归档总索引**（包含 `M1–M87` 已封板子计划与历次基线审查）

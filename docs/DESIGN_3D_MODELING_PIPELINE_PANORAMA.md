@@ -6,7 +6,7 @@ description: "统合 Synapse (Layer 2.5) 静态多品类/高定资产建模、�
 tags: [synapse, design, 3d_modeling, pipeline, panorama, static, dynamic, precision, pbr, evaluation]
 status: active
 created_date: "2026-12-09"
-last_revised: "2026-12-11"
+last_revised: "2026-12-12"
 stale_after: 2027-12-11T00:00:00Z
 related_repos: [synapse, aether, fulgur, caelum-core, foundary, asset-vault, asset-forge]
 sources:
@@ -37,7 +37,7 @@ sources:
 
 `synapse` 位于 DervGen 生态 **Layer 2.5（神经-物理互操作 SDK、无状态推理容器执行核、受控单卡 GPU 侧车与跨模态评测基准）**，解决 **确定性 3D 物理渲染**（`fulgur` / `caelum-core` / `@aether//geo`）与 **生成式 / 前馈神经模型**（`TRELLIS.2-4B`、`Hunyuan3D`、`Hi3DGen`、`VGGT-1B`、`GNM-v3`、`HY-Motion 1.0`、`Wan 2.1`、`FLUX.1`、`Nano Banana` 等）之间的几何、材质、运动学与色彩表示鸿沟。
 
-1. **无状态单步执行与算力解耦（`R-GO-01` / `R-OPS-04` / `RFC 0116`）**：所有建模流水线以纯 Python SDK、单次退出的无状态 CLI / `JobBundleWorker`（31 个已注册 Stage）或受控于 Go `foundary` 的单卡推理侧车（`python/dervgen_serving/`）运行；闭源云端大模型仅走 HTTP 代理（零本地 GPU 槽位）。
+1. **无状态单步执行与算力解耦（`R-GO-01` / `R-OPS-04` / `RFC 0116`）**：所有建模流水线以纯 Python SDK、单次退出的无状态 CLI / `JobBundleWorker`（40 个已注册 Stage）或受控于 Go `foundary` 的单卡推理侧车（`python/dervgen_serving/`）运行；闭源云端大模型仅走 HTTP 代理（零本地 GPU 槽位）。
 2. **双轨许可与地域防火墙（`NEG-RB01` / `NEG-FT01` / `NEG-HM01`）**：由 [profiles.py](../python/synapse/models/profiles.py) 与 [provider_router.py](../python/synapse/orchestration/provider_router.py) 强制执行 `commercial_only`、EU-27/UK/GB/KR 地域隔离、MAU 上限及无条件反蒸馏防火墙。
 3. **跨仓双轨互验与白模防呆（`NG-3` / `RFC 0044`）**：重拓扑、BVH、流形校验与色彩度量收敛至 Layer 0 `@aether//geo` / `@aether//metrics`，Python 端保留确定性 Reference Oracle；严禁 `< 1500` 顶点或无铰接四肢的粗白模直接反投视频纹理。
 4. **Fail-Closed 与零静默假绿（`R-GOV-03`）**：缺 GPU 服务/权重严格退码 `30`，契约/SPDX 违规退码 `10`，资产缺失或哈希不一致退码 `20`，门禁不达标或 `900s` HITL 熔断退码 `40`，奖励作弊/退化/物理发散退码 `60 / 61 / 62`。
@@ -298,7 +298,7 @@ flowchart LR
 | **静态多品类与高定重建** | `ReconBench-v1` 24 资产 + 两代 8 模型校准；5 大 `DomainPack`、`Couture-Bench` (`G-CHS-01..06`) 与 `couture-synth` Fail-Closed 基线 | ① `CoutureHeroSynth-v1` S1–S6 全量多阶段端到端 GPU 编排与批量流水线；② `HairGroomPack` 挂载真实神经发丝权重（`HairStep`/`NeuralHaircut`）的实卡校准 |
 | **写实人脸 PBR 与头模** | `FaceTexturePipeline` 5 阶段、`UVTransferLUT`、10+1 OpenPBR、`Google GNM-v3`（7-UDIM/口腔眼眸/LBS/BA/CUDA 精修实测）与 `FaceTexBench-v2` 双轨评测 | 尚未工程化接入 **Nano Banana / FLUX 等 4K 图像生成模型** 执行盲区 UV Inpaint 与**高频 `micro_normal` / `displacement` 残差增强**（含防身份漂移与色度锁测试基准） |
 | **动态 4D 与文本动作** | `ReconPipeline`、`Mitsuba 3 / AnalyticUV`、防滑 IK、`Y-up ZMP + MuJoCo`、`HY-Motion 1.0` `o6dp` 201D 编解码/客户端/CLI/两阶段卸载侧车/GNM 融合与 SSAE（7/7 PR 已合入）、`OmniMorph` 46 用例基准 | 原生时空连续 **4D 联合动态表达**（Deformable 4D-GS + 布料/软组织耦合）与多卡实卡 `Tier-G` 封板（详见 `PLAN-M92-M96`）尚待演进 |
-| **实卡基线与跨仓演进** | `M88–M91` 23/24 CPU 全真闭环、Serving 数值 Parity 脚手架与防火墙终审合入 | ① 补齐 Colab GPU 实卡窗口跑完 `M90-06` 真实榜单与 `M91-02/03` E1–E7/CUDA VRAM LRU 实测封板；② 规模化导入 L2 生产 `CommandIR` 回流样本至 `rsi/domain_flywheel.py`；③ `@aether//style` 上游 C++20 SSOT 正式落地 |
+| **实卡基线与跨仓演进** | `M88–M91` 23/24 CPU 全真闭环、Serving 数值 Parity 脚手架、`M102–M103` 去重及 Nano Banana 3 Wave P0–P2A (`#613–#619`) 已合入 | ① 补齐 Colab GPU 实卡窗口跑完 `M90-06` 与 `M91-02/03` 实测封板；② 依 [模型升级与 Drive 同步计划 (`PLAN-0236`)](plan-pipeline-model-refresh-and-gdrive-sync.md) 接入 **`Qwen/Qwen4-35B-A3B` (`Apache-2.0`) / `Qwen4-Max`**、**`DeepSeek-V4.1-Flash` / `V4-Pro` (`MIT`)**、**`MiniMax-M4/M3/H3`（API / `Track-R` 隔离）**、**`Wan 2.2` / `Kimodo` / `Direct3D-V3` / `AllTracker` / `Z-Image-Turbo`** 并清退 `401` 幻觉仓；③ 规模化回流 L2 `CommandIR` 样本至 `rsi/domain_flywheel.py` |
 
 ### 7.2 未来演进路线图（Future Improvements）
 
